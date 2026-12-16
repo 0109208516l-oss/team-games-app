@@ -1,0 +1,48 @@
+name: build-apk
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon --stacktrace
+
+      - name: Inspect APK
+        run: |
+          ls -l app/build/outputs/apk/release/
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          echo "using $AAPT"
+          $AAPT dump badging app/build/outputs/apk/release/app-release.apk | head -20
+
+      - name: Copy APK
+        run: cp app/build/outputs/apk/release/app-release.apk team-games.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: team-games-apk
+          path: team-games.apk
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1
+          name: Team Games APK
+          body: "Team Games — Android app (WebView shell around the live Team Games web app)."
+          files: team-games.apk
