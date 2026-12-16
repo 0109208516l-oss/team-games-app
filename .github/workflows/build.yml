@@ -46,3 +46,31 @@ jobs:
           name: Team Games APK
           body: "Team Games — Android app (WebView shell around the live Team Games web app)."
           files: team-games.apk
+
+  smoke:
+    needs: apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: team-games-apk
+
+      - name: Run on an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r team-games.apk
+            adb shell am start -n com.teamgames.app/.MainActivity
+            sleep 18
+            adb shell dumpsys window | grep -i mCurrentFocus || true
+            adb exec-out screencap -p > shot.png
+            adb logcat -d -s chromium:* AndroidRuntime:E | tail -20 || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: emulator-shot
+          path: shot.png
