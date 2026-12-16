@@ -33,16 +33,16 @@ jobs:
           $AAPT dump badging app/build/outputs/apk/release/app-release.apk | head -20
 
       - name: Copy APK
-        run: cp app/build/outputs/apk/release/app-release.apk team-games.apk
+        run: cp app/build/outputs/apk/release/app-release.apk skwad.apk
 
       - uses: actions/upload-artifact@v4
         with:
-          name: team-games-apk
-          path: team-games.apk
+          name: skwad-apk
+          path: skwad.apk
 
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1
-          name: Team Games APK
-          body: "Team Games — Android app (WebView shell around the live Team Games web app)."
-          files: team-games.apk
+          tag_name: v2
+          name: Skwad APK
+          body: "Skwad — Android app (WebView shell around the live Skwad web app)."
+          files: skwad.apk
