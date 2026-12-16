@@ -20,7 +20,7 @@ import android.widget.FrameLayout;
 
 public class MainActivity extends Activity {
 
-    private static final String APP_URL = "https://0109208516l-oss.github.io/team-games/";
+    private static final String APP_URL = "https://skwad.netlify.app/";
     private WebView web;
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         s.setBuiltInZoomControls(false);
         s.setMediaPlaybackRequiresUserGesture(true);
         s.setCacheMode(WebSettings.LOAD_DEFAULT);
-        s.setUserAgentString(s.getUserAgentString() + " TeamGamesApp/1.0");
+        s.setUserAgentString(s.getUserAgentString() + " SkwadApp/2.0");
 
         web.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -56,7 +56,7 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri u = request.getUrl();
                 String url = u.toString();
-                if (url.startsWith("https://0109208516l-oss.github.io/team-games")) {
+                if (url.startsWith("https://skwad.netlify.app")) {
                     return false;
                 }
                 try {
